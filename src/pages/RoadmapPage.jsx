@@ -55,9 +55,9 @@ export const RoadmapPage = ({ progressMap = {} }) => {
   }
 
   return (
-    <div className="space-y-8 pb-16 animate-fade-in">
+    <div className="space-y-6 sm:space-y-8 pb-16 animate-fade-in w-full max-w-full">
       {/* Hero Header */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#1C1D22] border-2 border-black dark:border-zinc-700 relative overflow-hidden">
+      <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#1C1D22] border-2 border-black dark:border-zinc-700 relative overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="neo-pill bg-[#FFDE59] text-black">
             Sequenced Placement Curriculum
@@ -68,7 +68,7 @@ export const RoadmapPage = ({ progressMap = {} }) => {
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-black dark:text-white uppercase">
+          <h1 className="text-xl sm:text-3xl md:text-4xl font-black tracking-tight text-black dark:text-white uppercase leading-tight">
             Curated {TOPICS.length}-Topic DSA Roadmap
           </h1>
           <p className="text-slate-700 dark:text-zinc-300 text-xs sm:text-sm font-medium leading-relaxed">
@@ -76,8 +76,8 @@ export const RoadmapPage = ({ progressMap = {} }) => {
           </p>
 
           {/* Overall Progress Bars */}
-          <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-4 bg-[#FAF6EE] dark:bg-zinc-800 rounded-2xl border-2 border-black/80 dark:border-zinc-700">
+          <div className="pt-3 sm:pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div className="p-3 sm:p-4 bg-[#FAF6EE] dark:bg-zinc-800 rounded-xl sm:rounded-2xl border-2 border-black/80 dark:border-zinc-700">
               <ProgressBar
                 completed={mustSolved}
                 total={mustTotal}
@@ -85,7 +85,7 @@ export const RoadmapPage = ({ progressMap = {} }) => {
                 color="yellow"
               />
             </div>
-            <div className="p-4 bg-[#FAF6EE] dark:bg-zinc-800 rounded-2xl border-2 border-black/80 dark:border-zinc-700">
+            <div className="p-3 sm:p-4 bg-[#FAF6EE] dark:bg-zinc-800 rounded-xl sm:rounded-2xl border-2 border-black/80 dark:border-zinc-700">
               <ProgressBar
                 completed={totalSolved}
                 total={totalProblems}
@@ -100,12 +100,12 @@ export const RoadmapPage = ({ progressMap = {} }) => {
       {/* 16 Topics Ordered Grid */}
       <div className="space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <h2 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
             <span>Sequenced Topic Flow (1 to {TOPICS.length})</span>
           </h2>
-          <span className="text-xs font-bold text-slate-700 dark:text-zinc-300 bg-white dark:bg-zinc-800 px-3 py-1 rounded-full border-2 border-black flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span>Click any card to view problems & 4-step hint ladder</span>
+          <span className="text-[11px] sm:text-xs font-bold text-slate-700 dark:text-zinc-300 bg-white dark:bg-zinc-800 px-2.5 sm:px-3 py-1 rounded-full border-2 border-black flex items-center gap-1.5 max-w-full">
+            <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+            <span className="truncate">Click any card to view problems & hints</span>
           </span>
         </div>
 

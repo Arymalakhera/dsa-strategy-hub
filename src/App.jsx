@@ -104,7 +104,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6EE] dark:bg-[#121316] text-[#18181B] dark:text-[#F4F4F5] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#FAF6EE] dark:bg-[#121316] text-[#18181B] dark:text-[#F4F4F5] transition-colors w-full max-w-full overflow-x-hidden">
       {/* Top Navbar */}
       <Navbar
         theme={theme}
@@ -116,7 +116,7 @@ export default function App() {
         onOpenSearch={() => setIsSearchOpen(true)}
       />
 
-      <div className="flex-1 flex w-full">
+      <div className="flex-1 flex w-full min-w-0 overflow-x-hidden">
         {/* Desktop Sidebar */}
         <Sidebar dueCount={dueRevisions.length} />
 

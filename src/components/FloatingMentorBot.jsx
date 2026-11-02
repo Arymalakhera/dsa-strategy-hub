@@ -75,11 +75,11 @@ export const FloatingMentorBot = ({ onOpenProblemHints, activeProblem = null }) 
   return (
     <>
       {/* Floating Trigger Button (Bottom-Right with Standalone Lottie Animated Robot) */}
-      <div className="fixed bottom-20 sm:bottom-4 right-2 sm:right-4 z-40 flex flex-col items-end pointer-events-none">
+      <div className="fixed bottom-20 sm:bottom-4 right-1.5 sm:right-4 z-40 flex flex-col items-end pointer-events-none max-w-[calc(100vw-16px)]">
         {/* Welcome Tooltip */}
         {!isOpen && !hasDismissedTooltip && (
-          <div className="mb-1 mr-3 animate-bounce-subtle bg-white dark:bg-[#1C1D22] text-black dark:text-white border-2 border-black dark:border-zinc-700 rounded-2xl px-3.5 py-1.5 shadow-[0_3px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] text-xs font-black flex items-center gap-2 max-w-[260px] pointer-events-auto">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          <div className="mb-1 mr-2 animate-bounce-subtle bg-white dark:bg-[#1C1D22] text-black dark:text-white border-2 border-black dark:border-zinc-700 rounded-2xl px-2.5 sm:px-3.5 py-1 sm:py-1.5 shadow-[0_3px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] text-[11px] sm:text-xs font-black flex items-center gap-1.5 max-w-[210px] sm:max-w-[260px] pointer-events-auto">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
             <span className="truncate">Need a hint? Click me!</span>
             <button
               onClick={(e) => {
@@ -105,7 +105,7 @@ export const FloatingMentorBot = ({ onOpenProblemHints, activeProblem = null }) 
         >
           {/* Animated Standalone Lottie Robot */}
           <LottieMentorBot
-            className="w-36 sm:w-48 md:w-52 drop-shadow-[0_8px_20px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_8px_25px_rgba(255,255,255,0.18)]"
+            className="w-24 sm:w-44 md:w-52 drop-shadow-[0_8px_20px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_8px_25px_rgba(255,255,255,0.18)]"
             showGlow={false}
           />
           <span className="sr-only">DSA Mentor Bot</span>

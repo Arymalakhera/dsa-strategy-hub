@@ -86,26 +86,26 @@ export const Navbar = ({
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b-2 border-black dark:border-zinc-700 bg-[#FAF6EE]/95 dark:bg-[#18181B]/95 backdrop-blur-md">
-        <div className="w-full px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div className="w-full px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
           {/* 1. Left: Brand Logo & Title */}
-          <Link to="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-[#FFDE59] border-2 border-black text-black flex items-center justify-center font-black transition-all group-hover:scale-105">
-              <Code2 className="w-5 h-5 text-black" strokeWidth={2.5} />
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#FFDE59] border-2 border-black text-black flex items-center justify-center font-black transition-all group-hover:scale-105 shrink-0">
+              <Code2 className="w-4 h-4 sm:w-5 sm:h-5 text-black" strokeWidth={2.5} />
             </div>
-            <div>
-              <span className="font-black text-sm sm:text-base tracking-tight text-[#18181B] dark:text-white block leading-tight">
+            <div className="min-w-0">
+              <span className="font-black text-xs sm:text-base tracking-tight text-[#18181B] dark:text-white block leading-tight truncate">
                 DSA Strategy Hub
               </span>
-              <span className="text-[10px] text-slate-500 dark:text-zinc-400 font-bold block leading-none">
+              <span className="text-[9px] sm:text-[10px] text-slate-500 dark:text-zinc-400 font-bold hidden sm:block leading-none truncate">
                 {PROBLEMS.length}+ Curated Patterns
               </span>
             </div>
           </Link>
 
-          {/* 2. Center: Quick Search Trigger */}
+          {/* 2. Center: Quick Search Trigger (Desktop & Tablet) */}
           <button
             onClick={onOpenSearch}
-            className="flex-1 max-w-xs md:max-w-sm flex items-center justify-between px-3 py-1.5 rounded-xl bg-white dark:bg-[#27272A] border-2 border-black dark:border-zinc-600 text-xs font-bold text-slate-700 dark:text-zinc-200 hover:bg-[#FAF6EE] dark:hover:bg-zinc-850 hover:translate-y-[-1px] active:translate-y-[2px] transition-all cursor-pointer min-h-[38px] shadow-[0_3px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46]"
+            className="hidden md:flex flex-1 max-w-xs md:max-w-sm items-center justify-between px-3 py-1.5 rounded-xl bg-white dark:bg-[#27272A] border-2 border-black dark:border-zinc-600 text-xs font-bold text-slate-700 dark:text-zinc-200 hover:bg-[#FAF6EE] dark:hover:bg-zinc-850 hover:translate-y-[-1px] active:translate-y-[2px] transition-all cursor-pointer min-h-[38px] shadow-[0_3px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46]"
             title={`Search ${PROBLEMS.length} curated problems (Ctrl+K)`}
           >
             <div className="flex items-center gap-2 truncate">
@@ -120,7 +120,17 @@ export const Navbar = ({
           </button>
 
           {/* 3. Right: Unified Study Capsule & Controls */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Mobile Search Icon Button */}
+            <button
+              onClick={onOpenSearch}
+              className="md:hidden flex items-center justify-center p-1.5 sm:p-2 rounded-xl border-2 border-black dark:border-zinc-400 bg-white dark:bg-[#27272A] text-slate-700 dark:text-zinc-200 shadow-[0_2.5px_0_0_#18181B] dark:shadow-[0_2.5px_0_0_#3F3F46] hover:translate-y-[-1px] active:translate-y-[2px] transition-all cursor-pointer min-h-[34px] min-w-[34px]"
+              title={`Search ${PROBLEMS.length} curated problems`}
+              aria-label="Search problems"
+            >
+              <Search className="w-4 h-4 text-slate-700 dark:text-zinc-300" />
+            </button>
+
             {/* Unified Study Capsule: Streak & Review Due */}
             <div className="hidden sm:inline-flex items-center rounded-xl border-2 border-black dark:border-zinc-500 bg-white dark:bg-[#27272A] divide-x-2 divide-black dark:divide-zinc-600 text-xs font-black min-h-[38px] overflow-hidden">
               {/* Streak */}
@@ -163,17 +173,17 @@ export const Navbar = ({
               </select>
             </div>
 
-            {/* Dark / Light Toggle (Pure Icon with Duolingo bottom press) */}
+            {/* Dark / Light Toggle */}
             <button
               onClick={onToggleTheme}
               title={`Switch to ${theme === 'dark' ? 'Light Mode' : 'Night Mode'}`}
-              className="flex items-center justify-center p-2 rounded-xl border-2 border-black dark:border-zinc-400 bg-[#FFDE59] dark:bg-zinc-800 text-black dark:text-amber-300 font-black text-xs shadow-[0_3px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] hover:translate-y-[-1px] active:translate-y-[2px] transition-all cursor-pointer min-h-[38px] min-w-[38px]"
+              className="flex items-center justify-center p-1.5 sm:p-2 rounded-xl border-2 border-black dark:border-zinc-400 bg-[#FFDE59] dark:bg-zinc-800 text-black dark:text-amber-300 font-black text-xs shadow-[0_2.5px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] hover:translate-y-[-1px] active:translate-y-[2px] transition-all cursor-pointer min-h-[34px] min-w-[34px] sm:min-h-[38px] sm:min-w-[38px]"
               aria-label={`Switch to ${theme === 'dark' ? 'Light Mode' : 'Night Mode'}`}
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400 fill-amber-400/40" />
+                <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 fill-amber-400/40" />
               ) : (
-                <Moon className="w-4 h-4 text-black fill-black/20" />
+                <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black fill-black/20" />
               )}
             </button>
 
@@ -182,7 +192,7 @@ export const Navbar = ({
               <div className="relative" ref={profileDropdownRef}>
                 <button
                   onClick={() => setIsProfileOpen(!isProfileOpen)}
-                  className="flex items-center gap-1.5 p-1 sm:px-2 rounded-xl border-2 border-black dark:border-zinc-400 bg-white dark:bg-zinc-800 text-black dark:text-white font-black text-xs shadow-[0_3px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] hover:translate-y-[-1px] active:translate-y-[2px] transition-all cursor-pointer min-h-[38px]"
+                  className="flex items-center gap-1.5 p-1 sm:px-2 rounded-xl border-2 border-black dark:border-zinc-400 bg-white dark:bg-zinc-800 text-black dark:text-white font-black text-xs shadow-[0_2.5px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] hover:translate-y-[-1px] active:translate-y-[2px] transition-all cursor-pointer min-h-[34px] sm:min-h-[38px]"
                   title="Profile & Settings"
                 >
                   {user?.photoURL ? (
@@ -271,7 +281,7 @@ export const Navbar = ({
             ) : (
               <button
                 onClick={() => setIsAuthModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-black dark:border-zinc-400 bg-white dark:bg-zinc-800 text-black dark:text-white font-black text-xs shadow-[0_3px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] hover:translate-y-[-1px] active:translate-y-[2px] transition-all cursor-pointer min-h-[38px]"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-black dark:border-zinc-400 bg-white dark:bg-zinc-800 text-black dark:text-white font-black text-xs shadow-[0_2.5px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] hover:translate-y-[-1px] active:translate-y-[2px] transition-all cursor-pointer min-h-[34px] sm:min-h-[38px]"
                 title="Sign in or continue as Guest"
               >
                 <User className="w-3.5 h-3.5 text-black dark:text-white" />
