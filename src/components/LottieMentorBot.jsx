@@ -27,6 +27,11 @@ export const LottieMentorBot = ({
           clearCanvas: true
         }
       });
+
+      const svgEl = containerRef.current.querySelector('svg');
+      if (svgEl) {
+        svgEl.style.background = 'transparent';
+      }
     } catch (e) {
       console.warn('LottieMentorBot failed to initialize:', e);
     }
@@ -39,14 +44,17 @@ export const LottieMentorBot = ({
     };
   }, []);
 
-  const inlineStyle = size
-    ? { width: size, height: Math.round((size * 394) / 500) }
-    : { aspectRatio: '500 / 394' };
+  const inlineStyle = {
+    background: 'transparent',
+    ...(size
+      ? { width: size, height: Math.round((size * 394) / 500) }
+      : { aspectRatio: '500 / 394' })
+  };
 
   return (
     <div
       onClick={onClick}
-      className={`relative inline-flex items-center justify-center select-none ${onClick ? 'cursor-pointer' : ''} ${className}`}
+      className={`relative inline-flex items-center justify-center select-none bg-transparent ${onClick ? 'cursor-pointer' : ''} ${className}`}
       style={inlineStyle}
     >
       {/* Optional subtle ambient pulse if requested */}
@@ -60,7 +68,8 @@ export const LottieMentorBot = ({
       {/* Pure Lottie SVG Container */}
       <div
         ref={containerRef}
-        className="w-full h-full relative z-10 flex items-center justify-center drop-shadow-[0_4px_12px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_4px_16px_rgba(255,255,255,0.12)]"
+        className="w-full h-full relative z-10 flex items-center justify-center bg-transparent"
+        style={{ background: 'transparent' }}
       />
 
       {/* Optional Badge */}

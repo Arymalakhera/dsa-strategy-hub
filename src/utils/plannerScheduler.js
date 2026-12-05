@@ -8,9 +8,11 @@ import { TOPICS } from '../data/topics.js';
 import { PROBLEMS } from '../data/problems.js';
 
 /**
- * Base days assigned to topics in a relaxed schedule (Total ~68 study days)
+ * Base days assigned to topics in a relaxed schedule
  */
 export const BASE_TOPIC_WEIGHTS = {
+  'arrays': 3,
+  'two-pointers': 3,
   'sliding-window': 3,
   'hashing-prefix-sum': 3,
   'strings': 2,
@@ -44,9 +46,13 @@ export const TOPIC_CUT_PRIORITY = [
   'strings',               // Cut 10th
   'sliding-window',        // Cut 11th
   'hashing-prefix-sum',    // Cut 12th
+  'two-pointers',          // Cut 13th
+  'arrays',                // Cut 14th
   'trees',                 // Preserved
   'dynamic-programming'    // Preserved
 ];
+
+const PRESERVED_TOPICS = new Set(['trees', 'dynamic-programming']);
 
 /**
  * Generates an adaptive week-by-week study plan
@@ -137,6 +143,7 @@ export function generateStudyPlan({
   if (effectiveStudyDays < totalWeight * 0.4 && activeTopics.length > 3) {
     // We must prune topics
     for (const cutCandidateId of TOPIC_CUT_PRIORITY) {
+      if (PRESERVED_TOPICS.has(cutCandidateId)) continue;
       if (currentWeights[cutCandidateId] && activeTopics.length > 3) {
         cutTopics.push(cutCandidateId);
         delete currentWeights[cutCandidateId];

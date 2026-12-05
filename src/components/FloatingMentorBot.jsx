@@ -75,7 +75,10 @@ export const FloatingMentorBot = ({ onOpenProblemHints, activeProblem = null }) 
   return (
     <>
       {/* Floating Trigger Button (Bottom-Right with Standalone Lottie Animated Robot) */}
-      <div className="fixed bottom-20 sm:bottom-4 right-1.5 sm:right-4 z-40 flex flex-col items-end pointer-events-none max-w-[calc(100vw-16px)]">
+      <div
+        className="fixed bottom-20 sm:bottom-4 right-1.5 sm:right-4 z-40 flex flex-col items-end pointer-events-none max-w-[calc(100vw-16px)] bg-transparent"
+        style={{ background: 'transparent' }}
+      >
         {/* Welcome Tooltip */}
         {!isOpen && !hasDismissedTooltip && (
           <div className="mb-1 mr-2 animate-bounce-subtle bg-white dark:bg-[#1C1D22] text-black dark:text-white border-2 border-black dark:border-zinc-700 rounded-2xl px-2.5 sm:px-3.5 py-1 sm:py-1.5 shadow-[0_3px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] text-[11px] sm:text-xs font-black flex items-center gap-1.5 max-w-[210px] sm:max-w-[260px] pointer-events-auto">
@@ -86,7 +89,7 @@ export const FloatingMentorBot = ({ onOpenProblemHints, activeProblem = null }) 
                 e.stopPropagation();
                 setHasDismissedTooltip(true);
               }}
-              className="text-slate-400 hover:text-black dark:hover:text-white text-xs ml-1 cursor-pointer p-0.5"
+              className="text-slate-400 hover:text-black dark:hover:text-white text-xs ml-1 cursor-pointer p-0.5 bg-transparent border-none"
               aria-label="Dismiss tooltip"
             >
               <X className="w-3 h-3" />
@@ -99,13 +102,14 @@ export const FloatingMentorBot = ({ onOpenProblemHints, activeProblem = null }) 
             setIsOpen(!isOpen);
             setHasDismissedTooltip(true);
           }}
-          className="relative group transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer flex items-center justify-center p-0 border-none bg-transparent outline-none focus:outline-none pointer-events-auto"
+          className="relative group transition-transform duration-300 hover:scale-108 active:scale-95 cursor-pointer flex items-center justify-center p-0 border-0 bg-transparent shadow-none outline-none focus:outline-none pointer-events-auto appearance-none"
+          style={{ background: 'transparent', boxShadow: 'none' }}
           title="Open DSA Mentor AI Bot"
           aria-label="Open DSA Mentor AI Bot"
         >
           {/* Animated Standalone Lottie Robot */}
           <LottieMentorBot
-            className="w-24 sm:w-44 md:w-52 drop-shadow-[0_8px_20px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_8px_25px_rgba(255,255,255,0.18)]"
+            className="w-24 sm:w-44 md:w-52 bg-transparent"
             showGlow={false}
           />
           <span className="sr-only">DSA Mentor Bot</span>

@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { SUGGESTED_QUESTIONS, getZeroCreditResponse } from '../services/socraticService';
+import { Problem, ChatMessage, SocraticStage, STAGE_DESCRIPTIONS } from '../types';
 
 interface SocraticChatModalProps {
   problem: Problem | null;
@@ -227,13 +228,14 @@ export const SocraticChatModal: React.FC<SocraticChatModalProps> = ({
           }
         ]);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       clearTimeout(timeoutId);
       console.error('Chat API Error:', err);
-      const isTimeout = err.name === 'AbortError';
+      const errObj = err as { name?: string; message?: string };
+      const isTimeout = errObj?.name === 'AbortError';
       const errorMsg = isTimeout
         ? 'AI Mentor response timed out (15s limit). Please check your connection and click Review again.'
-        : (err.message || 'Network error occurred while calling Socratic AI.');
+        : (errObj?.message || 'Network error occurred while calling Socratic AI.');
 
       setChatError(errorMsg);
       setMessages((prev) => [
@@ -388,7 +390,7 @@ export const SocraticChatModal: React.FC<SocraticChatModalProps> = ({
             >
               <div className="flex justify-between items-center text-xs text-[#3B6674]">
                 <span className="flex items-center gap-1.5 font-bold text-[#0B4F6C] uppercase tracking-wider font-mono">
-                  <Code className="w-4 h-4 text-[#00A896]" /> // Interactive Code Workspace &amp; Stage 4 Review
+                  <Code className="w-4 h-4 text-[#00A896]" /> {'// Interactive Code Workspace & Stage 4 Review'}
                 </span>
                 <button
                   onClick={() => setShowCodeInput(false)}

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { PROBLEMS } from '../data/problems';
 import { TOPICS } from '../data/topics';
+import { DsaHeroWatermark } from '../components/DsaHeroWatermark';
 import {
   Flame,
   Target,
@@ -74,76 +75,80 @@ export const DashboardPage = ({
 
   return (
     <div className="space-y-6 pb-16 animate-fade-in">
-      {/* Clean Hero Header */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#1C1D22] border-2 border-black dark:border-zinc-700 relative overflow-hidden">
-        {/* Playful Decorative Badges */}
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="neo-pill bg-[#A7F3D0] text-black">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping inline-block" />
-            Interview Preparation
-          </span>
-          <span className="neo-pill bg-[#C4B5FD] text-black">
-            {TOPICS.length} Core Problem Topics
-          </span>
-        </div>
+      {/* Clean Hero Header with DSA Watermark Illustration */}
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#FAF8F5] dark:bg-[#1C1D22] border-2 border-black dark:border-zinc-700 relative overflow-hidden">
+        <DsaHeroWatermark />
 
-        <div className="space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#18181B] dark:text-white uppercase">
-            Master DSA Patterns Without The Confusion
-          </h1>
-          <p className="text-slate-700 dark:text-zinc-300 text-xs sm:text-sm font-medium leading-relaxed">
-            Stop blindly grinding random LeetCode problems. Follow a structured {TOPICS.length}-topic roadmap, use step-by-step hints when stuck, and retain everything through automated daily reviews.
-          </p>
-        </div>
+        <div className="relative z-10">
+          {/* Playful Decorative Badges */}
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <span className="neo-pill bg-[#A7F3D0] text-black">
+              <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping inline-block" />
+              Interview Preparation
+            </span>
+            <span className="neo-pill bg-[#C4B5FD] text-black">
+              {TOPICS.length} Core Problem Topics
+            </span>
+          </div>
 
-        {/* 3-Step Clear Path Visualizer (Clean flat boxes, no diagonal shadow) */}
-        <div className="mt-6 pt-5 border-t-2 border-black/10 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-3 bg-[#FAF6EE] dark:bg-zinc-800/80 rounded-2xl border-2 border-black dark:border-zinc-700">
-            <div className="flex items-center gap-2 font-black text-xs text-black dark:text-white">
-              <span className="w-5 h-5 rounded-full bg-[#FFDE59] text-black border border-black flex items-center justify-center text-[11px] font-black">1</span>
-              <span>Pick a Roadmap Topic</span>
-            </div>
-            <p className="text-[11px] text-slate-600 dark:text-zinc-300 mt-1 font-medium">
-              Start with Arrays or Two Pointers. Solve MUST problems first.
+          <div className="space-y-2">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#18181B] dark:text-white uppercase">
+              Master DSA Patterns Without The Confusion
+            </h1>
+            <p className="text-slate-700 dark:text-zinc-300 text-xs sm:text-sm font-medium leading-relaxed">
+              Stop blindly grinding random LeetCode problems. Follow a structured {TOPICS.length}-topic roadmap, use step-by-step hints when stuck, and retain everything through automated daily reviews.
             </p>
           </div>
 
-          <div className="p-3 bg-[#FAF6EE] dark:bg-zinc-800/80 rounded-2xl border-2 border-black dark:border-zinc-700">
-            <div className="flex items-center gap-2 font-black text-xs text-black dark:text-white">
-              <span className="w-5 h-5 rounded-full bg-[#BAE6FD] text-black border border-black flex items-center justify-center text-[11px] font-black">2</span>
-              <span>Stuck? Step-by-Step Hints</span>
+          {/* 3-Step Clear Path Visualizer (Clean flat boxes, no diagonal shadow) */}
+          <div className="mt-6 pt-5 border-t-2 border-black/10 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="p-3 bg-[#FAF6EE]/95 dark:bg-zinc-800/90 rounded-2xl border-2 border-black dark:border-zinc-700">
+              <div className="flex items-center gap-2 font-black text-xs text-black dark:text-white">
+                <span className="w-5 h-5 rounded-full bg-[#FFDE59] text-black border border-black flex items-center justify-center text-[11px] font-black">1</span>
+                <span>Pick a Roadmap Topic</span>
+              </div>
+              <p className="text-[11px] text-slate-600 dark:text-zinc-300 mt-1 font-medium">
+                Start with Arrays or Two Pointers. Solve MUST problems first.
+              </p>
             </div>
-            <p className="text-[11px] text-slate-600 dark:text-zinc-300 mt-1 font-medium">
-              Reveal Pattern → Idea → Pseudo-code without spoiling full solutions.
-            </p>
+
+            <div className="p-3 bg-[#FAF6EE]/95 dark:bg-zinc-800/90 rounded-2xl border-2 border-black dark:border-zinc-700">
+              <div className="flex items-center gap-2 font-black text-xs text-black dark:text-white">
+                <span className="w-5 h-5 rounded-full bg-[#BAE6FD] text-black border border-black flex items-center justify-center text-[11px] font-black">2</span>
+                <span>Stuck? Step-by-Step Hints</span>
+              </div>
+              <p className="text-[11px] text-slate-600 dark:text-zinc-300 mt-1 font-medium">
+                Reveal Pattern → Idea → Pseudo-code without spoiling full solutions.
+              </p>
+            </div>
+
+            <div className="p-3 bg-[#FAF6EE]/95 dark:bg-zinc-800/90 rounded-2xl border-2 border-black dark:border-zinc-700">
+              <div className="flex items-center gap-2 font-black text-xs text-black dark:text-white">
+                <span className="w-5 h-5 rounded-full bg-[#FECDD3] text-black border border-black flex items-center justify-center text-[11px] font-black">3</span>
+                <span>Mark Struggled → Daily Review</span>
+              </div>
+              <p className="text-[11px] text-slate-600 dark:text-zinc-300 mt-1 font-medium">
+                We automatically queue spaced reviews in +1d, +7d, +30d.
+              </p>
+            </div>
           </div>
 
-          <div className="p-3 bg-[#FAF6EE] dark:bg-zinc-800/80 rounded-2xl border-2 border-black dark:border-zinc-700">
-            <div className="flex items-center gap-2 font-black text-xs text-black dark:text-white">
-              <span className="w-5 h-5 rounded-full bg-[#FECDD3] text-black border border-black flex items-center justify-center text-[11px] font-black">3</span>
-              <span>Mark Struggled → Daily Review</span>
-            </div>
-            <p className="text-[11px] text-slate-600 dark:text-zinc-300 mt-1 font-medium">
-              We automatically queue spaced reviews in +1d, +7d, +30d.
-            </p>
+          {/* Quick CTA Actions */}
+          <div className="mt-5 flex items-center gap-3 flex-wrap">
+            <Link
+              to="/topic/arrays"
+              className="neo-btn bg-[#FFDE59] text-black px-4 py-2.5"
+            >
+              <span>Start Topic 1: Arrays</span>
+              <ArrowRight className="w-4 h-4 text-black" strokeWidth={2.5} />
+            </Link>
+            <Link
+              to="/roadmap"
+              className="neo-btn bg-white dark:bg-zinc-800 text-black dark:text-white px-4 py-2.5"
+            >
+              <span>Browse Full Roadmap ({TOPICS.length} Topics)</span>
+            </Link>
           </div>
-        </div>
-
-        {/* Quick CTA Actions */}
-        <div className="mt-5 flex items-center gap-3 flex-wrap">
-          <Link
-            to="/topic/arrays"
-            className="neo-btn bg-[#FFDE59] text-black px-4 py-2.5"
-          >
-            <span>Start Topic 1: Arrays</span>
-            <ArrowRight className="w-4 h-4 text-black" strokeWidth={2.5} />
-          </Link>
-          <Link
-            to="/roadmap"
-            className="neo-btn bg-white dark:bg-zinc-800 text-black dark:text-white px-4 py-2.5"
-          >
-            <span>Browse Full Roadmap ({TOPICS.length} Topics)</span>
-          </Link>
         </div>
       </div>
 

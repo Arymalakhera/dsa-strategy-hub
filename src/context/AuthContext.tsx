@@ -50,22 +50,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
-  useEffect(() => {
-    // Listen for Firebase Auth state changes
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser && !isDemoMode) {
-        setUser(firebaseUser);
-        await fetchOrCreateProfile(firebaseUser);
-      } else if (!isDemoMode) {
-        setUser(null);
-        setProfile(null);
-      }
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, [isDemoMode]);
-
   const fetchOrCreateProfile = async (fbUser: FirebaseUser) => {
     try {
       const userRef = doc(db, 'users', fbUser.uid);
@@ -100,10 +84,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setDoc(userRef, newProf, { merge: true }).catch(() => {});
         setProfile(newProf);
       }
-    } catch (e: any) {
+    } catch (e: unknown) {
       console.warn('Firestore profile fetch failed or timed out:', e);
     }
   };
+
+  useEffect(() => {
+    // Listen for Firebase Auth state changes
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (firebaseUser && !isDemoMode) {
+        setUser(firebaseUser);
+        await fetchOrCreateProfile(firebaseUser);
+      } else if (!isDemoMode) {
+        setUser(null);
+        setProfile(null);
+      }
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, [isDemoMode]);
 
   const signInWithGoogle = async () => {
     setAuthError(null);
@@ -119,20 +119,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUser(result.user);
           await fetchOrCreateProfile(result.user);
         }
-      } catch (popupErr: any) {
-        if (popupErr.code === 'auth/popup-blocked' || popupErr.code === 'auth/popup-closed-by-user') {
+      } catch (popupErr: unknown) {
+        const err = popupErr as { code?: string };
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/popup-closed-by-user') {
           await signInWithRedirect(auth, googleProvider);
         } else {
           throw popupErr;
         }
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Google Sign-In Error:', error);
-      if (error.code === 'auth/unauthorized-domain') {
+      const err = error as { code?: string; message?: string };
+      if (err.code === 'auth/unauthorized-domain') {
         const domain = typeof window !== 'undefined' ? window.location.hostname : 'dsa-strategy-hub.netlify.app';
         setAuthError(`Firebase Auth Error: Domain "${domain}" is not authorized. Please add "${domain}" in Firebase Console -> Authentication -> Settings -> Authorized Domains. In the meantime, you can click "Continue as Guest" to use all features.`);
       } else {
-        const message = error.message || 'Google Sign-In failed. Please try again.';
+        const message = err.message || 'Google Sign-In failed. Please try again.';
         setAuthError(message);
       }
     }
@@ -154,7 +156,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       tenantId: null,
       delete: async () => {},
       getIdToken: async () => 'demo-token',
-      getIdTokenResult: async () => ({} as any),
+      getIdTokenResult: async () => ({} as Awaited<ReturnType<FirebaseUser['getIdTokenResult']>>),
       reload: async () => {},
       toJSON: () => ({}),
       phoneNumber: null,

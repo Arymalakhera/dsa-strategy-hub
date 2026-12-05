@@ -51,7 +51,8 @@ export const storageService = {
     }
     try {
       const data = localStorage.getItem(STORAGE_KEYS.PROBLEMS_PROGRESS);
-      memoryCache.progress = data ? JSON.parse(data) : {};
+      const parsed = data ? JSON.parse(data) : {};
+      memoryCache.progress = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
       return memoryCache.progress;
     } catch (e) {
       console.error('Failed to load progress from localStorage:', e);
@@ -260,7 +261,8 @@ export const storageService = {
     }
     try {
       const data = localStorage.getItem(STORAGE_KEYS.USER_NOTES);
-      memoryCache.notes = data ? JSON.parse(data) : {};
+      const parsed = data ? JSON.parse(data) : {};
+      memoryCache.notes = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
       return memoryCache.notes;
     } catch (e) {
       console.error('Failed to load user notes:', e);
@@ -364,7 +366,11 @@ export const storageService = {
         memoryCache.streak = defaultStreak;
         return defaultStreak;
       }
-      const parsed = JSON.parse(data);
+      const parsedRaw = JSON.parse(data);
+      const parsed =
+        parsedRaw && typeof parsedRaw === 'object' && !Array.isArray(parsedRaw)
+          ? { ...defaultStreak, ...parsedRaw }
+          : defaultStreak;
 
       // Verify if streak is broken (lastActive was before yesterday)
       if (parsed.lastActiveDate) {
@@ -508,13 +514,7 @@ export const storageService = {
       }
 
       // Invalidate memory hot caches on import
-      memoryCache.progress = null;
-      memoryCache.notes = null;
-      memoryCache.plan = null;
-      memoryCache.streak = null;
-      memoryCache.mock = null;
-      memoryCache.language = null;
-      memoryCache.theme = null;
+      this.clearMemoryCache();
 
       window.dispatchEvent(new Event('dsa_progress_updated'));
       window.dispatchEvent(new Event('dsa_notes_updated'));
@@ -526,6 +526,30 @@ export const storageService = {
       console.error('Import failed:', e);
       return { success: false, error: e.message };
     }
+  },
+
+  clearMemoryCache() {
+    memoryCache.progress = null;
+    memoryCache.notes = null;
+    memoryCache.plan = null;
+    memoryCache.streak = null;
+    memoryCache.mock = null;
+    memoryCache.language = null;
+    memoryCache.theme = null;
+  },
+
+  resetAllData() {
+    Object.values(STORAGE_KEYS).forEach((key) => {
+      try {
+        localStorage.removeItem(key);
+      } catch {}
+    });
+    this.clearMemoryCache();
+    window.dispatchEvent(new Event('dsa_progress_updated'));
+    window.dispatchEvent(new Event('dsa_notes_updated'));
+    window.dispatchEvent(new Event('dsa_plan_updated'));
+    window.dispatchEvent(new Event('dsa_streak_updated'));
+    window.dispatchEvent(new Event('dsa_mock_updated'));
   },
 
   // ----------------------------------------------------
@@ -595,7 +619,8 @@ export const storageService = {
     }
     try {
       const data = localStorage.getItem(STORAGE_KEYS.MOCK_HISTORY);
-      memoryCache.mock = data ? JSON.parse(data) : [];
+      const parsed = data ? JSON.parse(data) : [];
+      memoryCache.mock = Array.isArray(parsed) ? parsed : [];
       return memoryCache.mock;
     } catch (e) {
       return [];

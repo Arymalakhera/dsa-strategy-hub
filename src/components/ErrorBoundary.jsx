@@ -23,6 +23,13 @@ export class ErrorBoundary extends React.Component {
     }
   };
 
+  handleClearStorageAndReload = () => {
+    try {
+      localStorage.clear();
+    } catch {}
+    window.location.href = '/';
+  };
+
   render() {
     if (this.state.hasError) {
       return (
@@ -55,12 +62,12 @@ export class ErrorBoundary extends React.Component {
                 <RotateCcw className="w-4 h-4" /> Try Again
               </button>
 
-              <a
-                href="/"
+              <button
+                onClick={this.handleClearStorageAndReload}
                 className="w-full sm:flex-1 py-2.5 px-4 bg-white dark:bg-zinc-800 text-black dark:text-white rounded-xl text-xs font-black border-2 border-black shadow-[0_3px_0_0_#18181B] active:shadow-[0_0.5px_0_0_#18181B] active:translate-y-[2px] transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <LayoutDashboard className="w-4 h-4" /> Go to Dashboard
-              </a>
+                <LayoutDashboard className="w-4 h-4" /> Reset Cache &amp; Reload
+              </button>
             </div>
           </div>
         </div>

@@ -2,9 +2,9 @@ import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
-const env: Record<string, any> =
+const env: Record<string, string | undefined> =
   typeof import.meta !== 'undefined' && import.meta.env
-    ? import.meta.env
+    ? (import.meta.env as unknown as Record<string, string | undefined>)
     : (typeof process !== 'undefined' ? process.env : {});
 
 const apiKey = env.NEXT_PUBLIC_FIREBASE_API_KEY || env.VITE_FIREBASE_API_KEY || 'AIzaSyCuGS3EgzXlaPjOzSZCeF5kIz9RaMaH6nQ';

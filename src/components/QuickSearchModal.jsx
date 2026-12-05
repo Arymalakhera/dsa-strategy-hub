@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { PROBLEMS } from '../data/problems';
 import { Search, X, ArrowRight, CornerDownLeft, Sparkles, Code2 } from 'lucide-react';
 
@@ -6,6 +6,20 @@ export const QuickSearchModal = ({ isOpen, onClose, onSelectProblem }) => {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
+
+  const filteredProblems = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q
+      ? PROBLEMS.filter(
+          (p) =>
+            p.title.toLowerCase().includes(q) ||
+            String(p.lcNumber).includes(q) ||
+            p.pattern.toLowerCase().includes(q) ||
+            p.topicId.toLowerCase().includes(q) ||
+            p.difficulty.toLowerCase().includes(q)
+        ).slice(0, 8)
+      : PROBLEMS.slice(0, 8);
+  }, [query]);
 
   useEffect(() => {
     if (isOpen) {
@@ -37,21 +51,9 @@ export const QuickSearchModal = ({ isOpen, onClose, onSelectProblem }) => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, selectedIndex, query]);
+  }, [isOpen, selectedIndex, filteredProblems, onClose, onSelectProblem]);
 
   if (!isOpen) return null;
-
-  const q = query.trim().toLowerCase();
-  const filteredProblems = q
-    ? PROBLEMS.filter(
-        (p) =>
-          p.title.toLowerCase().includes(q) ||
-          String(p.lcNumber).includes(q) ||
-          p.pattern.toLowerCase().includes(q) ||
-          p.topicId.toLowerCase().includes(q) ||
-          p.difficulty.toLowerCase().includes(q)
-      ).slice(0, 8)
-    : PROBLEMS.slice(0, 8);
 
   const difficultyColors = {
     Easy: 'bg-[#A7F3D0] text-emerald-950 border-emerald-500/40',

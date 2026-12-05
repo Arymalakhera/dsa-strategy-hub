@@ -65,7 +65,7 @@ export function generatePersonalizedRoadmap(
     if (selectedProblems.length >= targetTotalProblems) break;
 
     // Filter problems belonging to this topicOrder
-    let topicProblems = allProblems.filter((p) => {
+    const topicProblems = allProblems.filter((p) => {
       if (selectedIds.has(p.id)) return false;
       if (p.topicOrder) return p.topicOrder === topicSeq.topicOrder;
       return p.topics.some((t) => topicSeq.tags.includes(t));

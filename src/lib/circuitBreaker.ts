@@ -85,7 +85,7 @@ export class ModelCircuitBreaker {
     }
   }
 
-  public recordFailure(error?: any): void {
+  public recordFailure(error?: unknown): void {
     const now = Date.now();
     this.failureTimestamps.push(now);
 
@@ -94,7 +94,8 @@ export class ModelCircuitBreaker {
       (ts) => now - ts <= this.config.windowMs
     );
 
-    const errorMessage = error?.message || error?.toString() || 'Unknown error';
+    const errorMessage =
+      error instanceof Error ? error.message : (error ? String(error) : 'Unknown error');
 
     if (this.state === 'HALF-OPEN') {
       this.state = 'OPEN';

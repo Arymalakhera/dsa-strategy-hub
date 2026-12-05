@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, themeMode = 'mint' }
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h4 className="font-bold text-xs uppercase tracking-widest text-[#70D6D1] font-mono">// Platform</h4>
+            <h4 className="font-bold text-xs uppercase tracking-widest text-[#70D6D1] font-mono">{'// Platform'}</h4>
             <ul className="space-y-2 font-medium">
               <li>
                 <button
@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, themeMode = 'mint' }
 
           {/* Social & Legal */}
           <div className="space-y-3">
-            <h4 className="font-bold text-xs uppercase tracking-widest text-[#70D6D1] font-mono">// Connect</h4>
+            <h4 className="font-bold text-xs uppercase tracking-widest text-[#70D6D1] font-mono">{'// Connect'}</h4>
             <div className="flex items-center gap-2.5">
               <a
                 href="https://github.com"

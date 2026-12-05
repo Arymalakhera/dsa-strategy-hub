@@ -72,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               DSA Mentor <span className="font-serif-header italic text-[#70D6D1] text-sm">AI</span>
             </div>
             <div className="text-[10px] text-[#A2D2D2] tracking-widest font-bold uppercase hidden sm:block">
-              // Socratic LeetCode Mentor
+              {'// Socratic LeetCode Mentor'}
             </div>
           </div>
         </div>

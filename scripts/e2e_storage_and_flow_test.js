@@ -1,4 +1,7 @@
 import assert from 'assert';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { createServer } from 'vite';
 
 // Polyfill localStorage and window for Node environment simulation
 class LocalStorageMock {
@@ -33,11 +36,21 @@ global.document = {
   }
 };
 
-import { storageService } from '../src/services/storageService.js';
-import { generateStudyPlan } from '../src/utils/plannerScheduler.js';
-import { matchPatternsFromClues } from '../src/utils/patternMatcher.js';
-import { PROBLEMS, PROBLEM_MAP } from '../src/data/problems.js';
-import { TOPICS } from '../src/data/topics.js';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+const vite = await createServer({
+  root: rootDir,
+  server: { middlewareMode: true },
+  appType: 'custom',
+  logLevel: 'silent'
+});
+
+try {
+const { storageService } = await vite.ssrLoadModule('/src/services/storageService.js');
+const { generateStudyPlan } = await vite.ssrLoadModule('/src/utils/plannerScheduler.js');
+const { matchPatternsFromClues } = await vite.ssrLoadModule('/src/utils/patternMatcher.js');
+const { PROBLEMS } = await vite.ssrLoadModule('/src/data/problems.js');
+const { TOPICS } = await vite.ssrLoadModule('/src/data/topics.js');
 
 console.log('==============================================');
 console.log('🧪 RUNNING FULL E2E USER FLOW SIMULATION');
@@ -45,9 +58,9 @@ console.log('==============================================');
 
 // Test 1: Problem Bank & Topics Integrity
 console.log('\n[1] Verifying Data Bank & Topics...');
-assert.strictEqual(TOPICS.length, 14, 'Must have exactly 14 topics in order');
-assert.strictEqual(TOPICS[0].id, 'sliding-window', 'First topic must be Sliding Window');
-assert.strictEqual(TOPICS[13].id, 'trie-bit-manipulation', 'Last topic must be Trie + Bit Manipulation');
+assert.strictEqual(TOPICS.length, 16, 'Must have exactly 16 topics in order');
+assert.strictEqual(TOPICS[0].id, 'arrays', 'First topic must be Arrays');
+assert.strictEqual(TOPICS[15].id, 'trie-bit-manipulation', 'Last topic must be Trie + Bit Manipulation');
 
 const mustProblems = PROBLEMS.filter(p => p.tag === 'Must');
 console.log(`✓ Total problems: ${PROBLEMS.length}`);
@@ -151,8 +164,9 @@ const exportJson = storageService.exportUserData();
 assert(exportJson.includes('Longest Substring Without Repeating'));
 assert(exportJson.includes('wrong_pattern'));
 
-// Clear storage and import
+// Clear storage and invalidate in-memory cache, then import
 localStorage.clear();
+storageService.clearMemoryCache();
 assert.strictEqual(Object.keys(storageService.getAllProgress()).length, 0);
 
 const importResult = storageService.importUserData(exportJson);
@@ -164,3 +178,6 @@ console.log('✓ Export and Import roundtrip verified without data loss!');
 console.log('\n==============================================');
 console.log('🎉 ALL USER FLOW TESTS PASSED COMPLETELY!');
 console.log('==============================================');
+} finally {
+  await vite.close();
+}

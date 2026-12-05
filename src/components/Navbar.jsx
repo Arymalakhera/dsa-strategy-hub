@@ -14,6 +14,7 @@ import {
   User,
   ShieldCheck,
   Database,
+  AlertTriangle,
   X
 } from 'lucide-react';
 import { storageService } from '../services/storageService';
