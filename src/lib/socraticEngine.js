@@ -1,25 +1,6 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import OpenAI from 'openai';
-import { gemini25CircuitBreaker } from './circuitBreaker';
-
-export interface SocraticRequestPayload {
-  problemTitle?: string;
-  problemDescription?: string;
-  userCode?: string;
-  messages?: Array<{ role?: string; content?: string }>;
-  targetStage?: number;
-  userMessage?: string;
-}
-
-export interface SocraticResult {
-  status: number;
-  body: {
-    reply?: string;
-    stage?: number;
-    source?: string;
-    error?: string;
-  };
-}
+import { gemini25CircuitBreaker } from './circuitBreakerCore.js';
 
 const COMMON_SOCRATIC_FORMAT_INSTRUCTIONS = `
 MANDATORY CODE & FORMAT INSTRUCTIONS:
@@ -30,7 +11,7 @@ MANDATORY CODE & FORMAT INSTRUCTIONS:
    - **Socratic Next Step**: End with 1 sharp question asking how they will complete or apply this.
 3. NEVER reply with text only when the user requests a code hint or example. ALWAYS include the \`\`\`python ... \`\`\` code block snippet!`;
 
-const SYSTEM_STAGE_PROMPTS: Record<number, string> = {
+const SYSTEM_STAGE_PROMPTS = {
   0: `You are an expert Socratic Data Structures & Algorithms Mentor. 
 The user is at STAGE 0: UNDERSTANDING.
 Your goal is to guide the user to clarify the problem statement, constraints, input/output formats, and edge cases.
@@ -76,12 +57,11 @@ YOUR TASK:
 ${COMMON_SOCRATIC_FORMAT_INSTRUCTIONS}`
 };
 
-// In-memory rate limiting map: ip -> timestamps array
-const rateLimitMap = new Map<string, number[]>();
+const rateLimitMap = new Map();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 12;
 
-function isRateLimited(ip: string): boolean {
+function isRateLimited(ip) {
   const now = Date.now();
   const timestamps = rateLimitMap.get(ip) || [];
   const validTimestamps = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
@@ -96,25 +76,18 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
-interface CacheEntry {
-  reply: string;
-  stage: number;
-  source: string;
-  timestamp: number;
-}
-
-const responseCache = new Map<string, CacheEntry>();
+const responseCache = new Map();
 const CACHE_MAX_ENTRIES = 500;
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
-function createCacheKey(problemTitle: string, targetStage: number, userMessage: string, userCode: string): string {
+function createCacheKey(problemTitle, targetStage, userMessage, userCode) {
   const normTitle = (problemTitle || '').trim().toLowerCase();
   const normMsg = (userMessage || '').trim().toLowerCase();
   const normCode = (userCode || '').trim();
   return `${normTitle}__stage_${targetStage}__${normMsg}__${normCode.slice(0, 100)}`;
 }
 
-function getFromCache(key: string): CacheEntry | null {
+function getFromCache(key) {
   const entry = responseCache.get(key);
   if (!entry) return null;
   if (Date.now() - entry.timestamp > CACHE_TTL_MS) {
@@ -126,7 +99,7 @@ function getFromCache(key: string): CacheEntry | null {
   return entry;
 }
 
-function setToCache(key: string, entry: Omit<CacheEntry, 'timestamp'>): void {
+function setToCache(key, entry) {
   if (responseCache.size >= CACHE_MAX_ENTRIES) {
     const oldestKey = responseCache.keys().next().value;
     if (oldestKey) responseCache.delete(oldestKey);
@@ -134,17 +107,17 @@ function setToCache(key: string, entry: Omit<CacheEntry, 'timestamp'>): void {
   responseCache.set(key, { ...entry, timestamp: Date.now() });
 }
 
-function getErrorMessage(err: unknown): string {
+function getErrorMessage(err) {
   return err instanceof Error ? err.message : String(err || 'Call failed');
 }
 
 /**
  * Shared Socratic AI request handler used by Next.js App Router, Vercel Serverless Functions, and Vite dev middleware.
+ * @param {object} body
+ * @param {string} [ip]
+ * @returns {Promise<{ status: number, body: { reply?: string, stage?: number, source?: string, error?: string } }>}
  */
-export async function handleSocraticRequest(
-  body: SocraticRequestPayload,
-  ip = '127.0.0.1'
-): Promise<SocraticResult> {
+export async function handleSocraticRequest(body = {}, ip = '127.0.0.1') {
   try {
     if (isRateLimited(ip)) {
       return {
@@ -186,10 +159,10 @@ User Code snippet (if provided): ${userCode ? `\`\`\`\n${userCode}\n\`\`\`` : 'N
       const genAI = new GoogleGenerativeAI(geminiKey);
 
       const rawMessages = Array.isArray(messages) ? messages.slice(-10) : [];
-      const contents: { role: 'user' | 'model'; parts: { text: string }[] }[] = [];
+      const contents = [];
 
       for (const m of rawMessages) {
-        if (!m.content) continue;
+        if (!m?.content) continue;
         const targetRole = m.role === 'assistant' ? 'model' : 'user';
         const text = String(m.content);
 
@@ -266,7 +239,7 @@ User Code snippet (if provided): ${userCode ? `\`\`\`\n${userCode}\n\`\`\`` : 'N
               }
             };
           }
-        } catch (geminiError: unknown) {
+        } catch (geminiError) {
           lastGeminiError = getErrorMessage(geminiError);
           console.warn(`Gemini Model ${modelName} failed/503:`, lastGeminiError);
 
@@ -298,10 +271,10 @@ User Code snippet (if provided): ${userCode ? `\`\`\`\n${userCode}\n\`\`\`` : 'N
       try {
         const rawMessages = Array.isArray(messages) ? messages.slice(-8) : [];
         const formattedMessages = [
-          { role: 'system' as const, content: currentSystemPrompt },
+          { role: 'system', content: currentSystemPrompt },
           ...rawMessages.map((m) => ({
-            role: (m.role === 'assistant' ? 'assistant' : 'user') as 'assistant' | 'user',
-            content: String(m.content || '')
+            role: m?.role === 'assistant' ? 'assistant' : 'user',
+            content: String(m?.content || '')
           }))
         ];
 
@@ -324,7 +297,7 @@ User Code snippet (if provided): ${userCode ? `\`\`\`\n${userCode}\n\`\`\`` : 'N
             source: 'openai'
           }
         };
-      } catch (openAiError: unknown) {
+      } catch (openAiError) {
         console.error('OpenAI API Failure:', openAiError);
         return {
           status: 400,
@@ -338,7 +311,7 @@ User Code snippet (if provided): ${userCode ? `\`\`\`\n${userCode}\n\`\`\`` : 'N
       status: 400,
       body: { error: 'No valid AI API Key (GEMINI_API_KEY) found in .env.local. Please add your key.' }
     };
-  } catch (error: unknown) {
+  } catch (error) {
     console.error('Socratic Chatbot Error:', error);
     return {
       status: 500,

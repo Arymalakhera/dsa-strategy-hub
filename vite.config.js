@@ -40,7 +40,7 @@ function socraticApiDevPlugin(mode) {
           const body = raw ? JSON.parse(raw) : {};
           const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || '127.0.0.1';
 
-          const { handleSocraticRequest } = await server.ssrLoadModule('/src/lib/socraticEngine.ts');
+          const { handleSocraticRequest } = await server.ssrLoadModule('/src/lib/socraticEngine.js');
           const result = await handleSocraticRequest(body, ip);
           res.statusCode = result.status;
           res.setHeader('Content-Type', 'application/json');

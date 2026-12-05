@@ -1,31 +1,21 @@
-import type { IncomingMessage, ServerResponse } from 'http';
-import { handleSocraticRequest, SocraticRequestPayload } from '../../src/lib/socraticEngine';
+import { handleSocraticRequest } from '../../src/lib/socraticEngine.js';
 
-interface VercelRequest extends IncomingMessage {
-  body?: SocraticRequestPayload | string;
-}
-
-interface VercelResponse extends ServerResponse {
-  status: (code: number) => VercelResponse;
-  json: (data: unknown) => void;
-}
-
-async function readJsonBody(req: VercelRequest): Promise<SocraticRequestPayload> {
+async function readJsonBody(req) {
   if (req.body && typeof req.body === 'object') {
     return req.body;
   }
   if (typeof req.body === 'string') {
-    return JSON.parse(req.body) as SocraticRequestPayload;
+    return JSON.parse(req.body);
   }
-  const chunks: Buffer[] = [];
+  const chunks = [];
   for await (const chunk of req) {
     chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
   }
   const raw = Buffer.concat(chunks).toString('utf8');
-  return raw ? (JSON.parse(raw) as SocraticRequestPayload) : {};
+  return raw ? JSON.parse(raw) : {};
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     res.statusCode = 405;
@@ -45,7 +35,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.statusCode = result.status;
     res.setHeader('Content-Type', 'application/json');
     res.end(JSON.stringify(result.body));
-  } catch (error: unknown) {
+  } catch (error) {
     const msg = error instanceof Error ? error.message : 'Failed to process Socratic mentor response.';
     res.statusCode = 500;
     res.setHeader('Content-Type', 'application/json');
