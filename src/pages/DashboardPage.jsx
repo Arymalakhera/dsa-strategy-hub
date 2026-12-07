@@ -154,8 +154,11 @@ export const DashboardPage = ({
 
       {/* Top 4 Quick Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {/* Streak (Static) */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#FECDD3] dark:bg-rose-950/40 border-2 border-black flex items-center gap-3">
+        {/* Streak (Interactive -> Study Planner) */}
+        <Link
+          to="/planner"
+          className="p-4 sm:p-5 rounded-2xl bg-[#FECDD3] dark:bg-rose-950/40 border-2 border-black shadow-[0_4px_0_0_#18181B] dark:shadow-[0_4px_0_0_#fff] hover:translate-y-[-1.5px] active:translate-y-[2px] transition-all flex items-center gap-3 cursor-pointer"
+        >
           <div className="w-12 h-12 rounded-xl bg-white text-rose-600 border-2 border-black flex items-center justify-center shrink-0">
             <Flame className="w-6 h-6 fill-rose-600" />
           </div>
@@ -164,13 +167,16 @@ export const DashboardPage = ({
               {streakInfo.currentStreak} <span className="text-xs font-bold text-slate-700 dark:text-zinc-300">days</span>
             </div>
             <div className="text-xs text-slate-800 dark:text-zinc-200 font-bold">
-              Active Daily Streak
+              Active Daily Streak →
             </div>
           </div>
-        </div>
+        </Link>
 
-        {/* Weekly Goal Progress (Static) */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#FEF08A] dark:bg-amber-950/40 border-2 border-black flex items-center gap-3">
+        {/* Weekly Goal Progress (Interactive -> Roadmap) */}
+        <Link
+          to="/roadmap"
+          className="p-4 sm:p-5 rounded-2xl bg-[#FEF08A] dark:bg-amber-950/40 border-2 border-black shadow-[0_4px_0_0_#18181B] dark:shadow-[0_4px_0_0_#fff] hover:translate-y-[-1.5px] active:translate-y-[2px] transition-all flex items-center gap-3 cursor-pointer"
+        >
           <div className="w-12 h-12 rounded-xl bg-white text-amber-700 border-2 border-black flex items-center justify-center shrink-0">
             <Target className="w-6 h-6" strokeWidth={2.5} />
           </div>
@@ -179,10 +185,10 @@ export const DashboardPage = ({
               {weeklyStats.solvedThisWeek}/{weeklyStats.weeklyGoal}
             </div>
             <div className="text-xs text-slate-800 dark:text-zinc-200 font-bold truncate">
-              Solved This Week
+              Solved This Week →
             </div>
           </div>
-        </div>
+        </Link>
 
         {/* Due Revisions (Clickable: Duolingo Tactile Bottom Shadow) */}
         <Link
@@ -202,8 +208,11 @@ export const DashboardPage = ({
           </div>
         </Link>
 
-        {/* Must Problems Solved (Static) */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#A7F3D0] dark:bg-teal-950/40 border-2 border-black flex items-center gap-3">
+        {/* Must Problems Solved (Interactive -> Roadmap) */}
+        <Link
+          to="/roadmap"
+          className="p-4 sm:p-5 rounded-2xl bg-[#A7F3D0] dark:bg-teal-950/40 border-2 border-black shadow-[0_4px_0_0_#18181B] dark:shadow-[0_4px_0_0_#fff] hover:translate-y-[-1.5px] active:translate-y-[2px] transition-all flex items-center gap-3 cursor-pointer"
+        >
           <div className="w-12 h-12 rounded-xl bg-white text-emerald-700 border-2 border-black flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-6 h-6" strokeWidth={2.5} />
           </div>
@@ -212,10 +221,10 @@ export const DashboardPage = ({
               {mustSolved}/{mustTotal}
             </div>
             <div className="text-xs text-slate-800 dark:text-zinc-200 font-bold">
-              Must Problems Done
+              Must Problems Done →
             </div>
           </div>
-        </div>
+        </Link>
       </div>
 
       {/* Middle Section: Today's Tasks + Fast Tools */}

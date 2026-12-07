@@ -79,9 +79,24 @@ export const FloatingMentorBot = ({ onOpenProblemHints, activeProblem = null }) 
         className="fixed bottom-20 sm:bottom-4 right-1.5 sm:right-4 z-40 flex flex-col items-end pointer-events-none max-w-[calc(100vw-16px)] bg-transparent"
         style={{ background: 'transparent' }}
       >
-        {/* Welcome Tooltip */}
+        {/* Welcome Tooltip (Clickable to open Mentor Bot) */}
         {!isOpen && !hasDismissedTooltip && (
-          <div className="mb-1 mr-2 animate-bounce-subtle bg-white dark:bg-[#1C1D22] text-black dark:text-white border-2 border-black dark:border-zinc-700 rounded-2xl px-2.5 sm:px-3.5 py-1 sm:py-1.5 shadow-[0_3px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] text-[11px] sm:text-xs font-black flex items-center gap-1.5 max-w-[210px] sm:max-w-[260px] pointer-events-auto">
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => {
+              setIsOpen(true);
+              setHasDismissedTooltip(true);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setIsOpen(true);
+                setHasDismissedTooltip(true);
+              }
+            }}
+            className="mb-1 mr-2 animate-bounce-subtle bg-white dark:bg-[#1C1D22] text-black dark:text-white border-2 border-black dark:border-zinc-700 rounded-2xl px-2.5 sm:px-3.5 py-1 sm:py-1.5 shadow-[0_3px_0_0_#18181B] dark:shadow-[0_3px_0_0_#3F3F46] hover:translate-y-[-1px] active:translate-y-[1px] transition-all cursor-pointer text-[11px] sm:text-xs font-black flex items-center gap-1.5 max-w-[210px] sm:max-w-[260px] pointer-events-auto"
+          >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
             <span className="truncate">Need a hint? Click me!</span>
             <button
