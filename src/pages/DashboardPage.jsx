@@ -89,6 +89,15 @@ export const DashboardPage = ({
             <span className="neo-pill bg-[#C4B5FD] text-black">
               {TOPICS.length} Core Problem Topics
             </span>
+            <a
+              href="https://github.com/Arymalakhera/dsa-strategy-hub"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="neo-pill bg-[#FEF08A] text-black hover:translate-y-[-1px] transition-transform"
+              title="View Aryma Lakhera on GitHub"
+            >
+              Built by Aryma Lakhera
+            </a>
           </div>
 
           <div className="space-y-2">

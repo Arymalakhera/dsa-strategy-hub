@@ -78,7 +78,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, themeMode = 'mint' }
             <h4 className="font-bold text-xs uppercase tracking-widest text-[#70D6D1] font-mono">{'// Connect'}</h4>
             <div className="flex items-center gap-2.5">
               <a
-                href="https://github.com"
+                href="https://github.com/Arymalakhera/dsa-strategy-hub"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 rounded-full bg-[#073847] border border-[#70D6D1]/25 hover:border-[#00A896] hover:text-white transition-all flex items-center gap-1.5 text-[11px] text-[#C2E8E8]"
@@ -107,7 +107,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, themeMode = 'mint' }
         <div className="pt-6 border-t border-[#094154] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#86B4B4]">
           <div>© 2026 DSA Mentor AI. All rights reserved.</div>
           <div className="flex items-center gap-1">
-            Built with <Heart className="w-3 h-3 text-[#00A896] fill-[#00A896]" /> for developers mastering LeetCode.
+            Built with <Heart className="w-3 h-3 text-[#00A896] fill-[#00A896]" /> by{' '}
+            <a
+              href="https://github.com/Arymalakhera/dsa-strategy-hub"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-white hover:text-[#70D6D1] transition-colors"
+            >
+              Aryma Lakhera
+            </a>
           </div>
         </div>
       </div>

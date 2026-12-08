@@ -214,6 +214,24 @@ export default function App() {
               />
             </Routes>
           </ErrorBoundary>
+
+          {/* Site Footer with Creator Attribution */}
+          <footer className="mt-8 pt-4 border-t-2 border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 dark:text-zinc-400 font-semibold">
+            <div>
+              © {new Date().getFullYear()} <span className="font-black text-[#18181B] dark:text-white">DSA Strategy Hub</span> — Socratic AI DSA Mentor
+            </div>
+            <div className="flex items-center gap-2">
+              <span>Built by</span>
+              <a
+                href="https://github.com/Arymalakhera/dsa-strategy-hub"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-black text-[#18181B] dark:text-white underline decoration-2 decoration-[#FFDE59] underline-offset-4 hover:text-black dark:hover:text-[#FFDE59] transition-colors"
+              >
+                Aryma Lakhera
+              </a>
+            </div>
+          </footer>
         </main>
       </div>
 
