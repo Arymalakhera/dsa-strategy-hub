@@ -220,8 +220,8 @@ export default function App() {
             <div>
               © {new Date().getFullYear()} <span className="font-black text-[#18181B] dark:text-white">DSA Strategy Hub</span> — Socratic AI DSA Mentor
             </div>
-            <div className="flex items-center gap-2">
-              <span>Built by</span>
+            <div className="flex items-center gap-1.5">
+              <span>Crafted for Curious Minds by</span>
               <a
                 href="https://github.com/Arymalakhera/dsa-strategy-hub"
                 target="_blank"

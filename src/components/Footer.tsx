@@ -107,7 +107,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, themeMode = 'mint' }
         <div className="pt-6 border-t border-[#094154] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#86B4B4]">
           <div>© 2026 DSA Mentor AI. All rights reserved.</div>
           <div className="flex items-center gap-1">
-            Built with <Heart className="w-3 h-3 text-[#00A896] fill-[#00A896]" /> by{' '}
+            Crafted for Curious Minds with <Heart className="w-3 h-3 text-[#00A896] fill-[#00A896]" /> by{' '}
             <a
               href="https://github.com/Arymalakhera/dsa-strategy-hub"
               target="_blank"

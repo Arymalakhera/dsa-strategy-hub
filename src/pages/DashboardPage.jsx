@@ -96,7 +96,7 @@ export const DashboardPage = ({
               className="neo-pill bg-[#FEF08A] text-black hover:translate-y-[-1px] transition-transform"
               title="View Aryma Lakhera on GitHub"
             >
-              Built by Aryma Lakhera
+              Crafted by Aryma Lakhera
             </a>
           </div>
 
