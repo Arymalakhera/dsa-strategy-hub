@@ -166,7 +166,7 @@ export const TopicDetailPage = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search problem title, #, or pattern..."
-              className="w-full pl-9 pr-3 py-2 text-xs font-bold rounded-xl border-2 border-black dark:border-zinc-600 bg-[#FAF6EE] dark:bg-zinc-800 text-black dark:text-white focus:outline-none focus:bg-white"
+              className="w-full pl-9 pr-3 py-2 text-xs font-bold rounded-xl border-2 border-black dark:border-zinc-600 bg-[#FAF6EE] dark:bg-zinc-800 text-black dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 placeholder:text-slate-500 dark:placeholder:text-zinc-400"
             />
           </div>
 

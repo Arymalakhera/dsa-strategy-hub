@@ -60,7 +60,7 @@ export const PersonalNoteModal = ({ problem, initialNote = '', isOpen, onClose, 
             value={noteText}
             onChange={(e) => setNoteText(e.target.value)}
             placeholder="Write your one-line memory trick or edge-case reminder here..."
-            className="w-full px-3.5 py-2.5 rounded-xl border-2 border-black dark:border-zinc-700 bg-[#FAF6EE] dark:bg-zinc-800 text-black dark:text-white text-xs font-bold focus:outline-none focus:bg-white placeholder:text-slate-500 resize-none"
+            className="w-full px-3.5 py-2.5 rounded-xl border-2 border-black dark:border-zinc-700 bg-[#FAF6EE] dark:bg-zinc-800 text-black dark:text-white text-xs font-bold focus:outline-none focus:bg-white dark:focus:bg-zinc-900 placeholder:text-slate-500 dark:placeholder:text-zinc-400 resize-none"
             autoFocus
           />
 
