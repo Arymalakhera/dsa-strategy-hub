@@ -97,16 +97,20 @@ export const storageService = {
         ...updates
       };
 
-      all[problemId] = updated;
-      memoryCache.progress = all;
-      localStorage.setItem(STORAGE_KEYS.PROBLEMS_PROGRESS, JSON.stringify(all));
+      const nextAll = {
+        ...all,
+        [problemId]: updated
+      };
+
+      memoryCache.progress = nextAll;
+      localStorage.setItem(STORAGE_KEYS.PROBLEMS_PROGRESS, JSON.stringify(nextAll));
 
       // Update streaks if problem was just marked solved or struggled
       if (updates.status === 'solved' || updates.status === 'struggled') {
         this.recordActivityToday();
       }
 
-      syncToCloud('problemsProgress', all);
+      syncToCloud('problemsProgress', nextAll);
       window.dispatchEvent(new Event('dsa_progress_updated'));
       return updated;
     } catch (e) {
@@ -278,10 +282,13 @@ export const storageService = {
   saveProblemNote(problemId, noteText) {
     try {
       const all = this.getAllNotes();
-      all[problemId] = noteText.trim();
-      memoryCache.notes = all;
-      localStorage.setItem(STORAGE_KEYS.USER_NOTES, JSON.stringify(all));
-      syncToCloud('userNotes', all);
+      const nextAll = {
+        ...all,
+        [problemId]: noteText.trim()
+      };
+      memoryCache.notes = nextAll;
+      localStorage.setItem(STORAGE_KEYS.USER_NOTES, JSON.stringify(nextAll));
+      syncToCloud('userNotes', nextAll);
       window.dispatchEvent(new Event('dsa_notes_updated'));
       return true;
     } catch (e) {
@@ -325,20 +332,18 @@ export const storageService = {
       const plan = this.getStudyPlan();
       if (!plan || !plan.schedule) return null;
 
-      let found = false;
-      for (const week of plan.schedule) {
-        for (const day of week.days) {
-          if (day.date === dateStr) {
-            day.isCompleted = !day.isCompleted;
-            found = true;
-            break;
-          }
-        }
-        if (found) break;
-      }
+      const updatedPlan = {
+        ...plan,
+        schedule: plan.schedule.map((week) => ({
+          ...week,
+          days: week.days.map((day) =>
+            day.date === dateStr ? { ...day, isCompleted: !day.isCompleted } : day
+          )
+        }))
+      };
 
-      this.saveStudyPlan(plan);
-      return plan;
+      this.saveStudyPlan(updatedPlan);
+      return updatedPlan;
     } catch (e) {
       console.error('Failed to toggle plan day:', e);
       return null;

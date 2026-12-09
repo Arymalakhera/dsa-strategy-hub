@@ -10,21 +10,25 @@ export function useUserData() {
   const [mockHistory, setMockHistory] = useState(() => storageService.getMockHistory());
 
   const refreshAll = useCallback(() => {
-    setProgressMap(storageService.getAllProgress());
-    setNotesMap(storageService.getAllNotes());
-    setStudyPlan(storageService.getStudyPlan());
-    setStreakInfo(storageService.getStreakInfo());
+    setProgressMap({ ...storageService.getAllProgress() });
+    setNotesMap({ ...storageService.getAllNotes() });
+    const plan = storageService.getStudyPlan();
+    setStudyPlan(plan ? { ...plan } : null);
+    setStreakInfo({ ...storageService.getStreakInfo() });
     setLanguageState(storageService.getPreferredLanguage());
-    setMockHistory(storageService.getMockHistory());
+    setMockHistory([...storageService.getMockHistory()]);
   }, []);
 
   useEffect(() => {
-    const handleProgress = () => setProgressMap(storageService.getAllProgress());
-    const handleNotes = () => setNotesMap(storageService.getAllNotes());
-    const handlePlan = () => setStudyPlan(storageService.getStudyPlan());
-    const handleStreak = () => setStreakInfo(storageService.getStreakInfo());
+    const handleProgress = () => setProgressMap({ ...storageService.getAllProgress() });
+    const handleNotes = () => setNotesMap({ ...storageService.getAllNotes() });
+    const handlePlan = () => {
+      const plan = storageService.getStudyPlan();
+      setStudyPlan(plan ? { ...plan } : null);
+    };
+    const handleStreak = () => setStreakInfo({ ...storageService.getStreakInfo() });
     const handleLanguage = () => setLanguageState(storageService.getPreferredLanguage());
-    const handleMock = () => setMockHistory(storageService.getMockHistory());
+    const handleMock = () => setMockHistory([...storageService.getMockHistory()]);
 
     window.addEventListener('dsa_progress_updated', handleProgress);
     window.addEventListener('dsa_notes_updated', handleNotes);
