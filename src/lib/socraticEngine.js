@@ -129,9 +129,24 @@ export async function handleSocraticRequest(body = {}, ip = '127.0.0.1') {
     }
 
     const { problemTitle = '', problemDescription, userCode, messages, targetStage, userMessage } = body;
+
+    if (typeof userMessage === 'string' && userMessage.length > 1500) {
+      return {
+        status: 400,
+        body: { error: 'Message too long. Please keep questions under 1,500 characters.' }
+      };
+    }
+    if (typeof userCode === 'string' && userCode.length > 10000) {
+      return {
+        status: 400,
+        body: { error: 'Code snippet too large. Please keep code under 10,000 characters.' }
+      };
+    }
+
+    const safeTitle = String(problemTitle || '').slice(0, 200);
     const stageNum = typeof targetStage === 'number' ? Math.min(Math.max(targetStage, 0), 4) : 0;
 
-    const cacheKey = createCacheKey(problemTitle, stageNum, userMessage || '', userCode || '');
+    const cacheKey = createCacheKey(safeTitle, stageNum, userMessage || '', userCode || '');
     const cached = getFromCache(cacheKey);
     if (cached) {
       return {
@@ -147,7 +162,7 @@ export async function handleSocraticRequest(body = {}, ip = '127.0.0.1') {
     const currentSystemPrompt = `${SYSTEM_STAGE_PROMPTS[stageNum]}
 
 PROBLEM METADATA:
-Title: ${problemTitle || 'DSA Problem'}
+Title: ${safeTitle || 'DSA Problem'}
 Description/Snippet: ${problemDescription || 'LeetCode problem'}
 User Code snippet (if provided): ${userCode ? `\`\`\`\n${userCode}\n\`\`\`` : 'None'}`;
 

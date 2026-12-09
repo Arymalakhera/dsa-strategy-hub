@@ -4,7 +4,7 @@
  */
 
 import { auth, db } from '../lib/firebase';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 function syncToCloud(collectionName, data) {
   try {
@@ -17,7 +17,7 @@ function syncToCloud(collectionName, data) {
         console.warn(`[Firestore Sync] Failed for ${collectionName}:`, err);
       });
     }
-  } catch (e) {}
+  } catch {}
 }
 
 const STORAGE_KEYS = {
@@ -550,6 +550,56 @@ export const storageService = {
     window.dispatchEvent(new Event('dsa_plan_updated'));
     window.dispatchEvent(new Event('dsa_streak_updated'));
     window.dispatchEvent(new Event('dsa_mock_updated'));
+  },
+
+  /**
+   * Hydrates localStorage and memoryCache from Firestore when a user signs in,
+   * and uploads existing guest data if the cloud collection is empty.
+   */
+  async loadFromCloud(uid) {
+    if (!uid || !db) return;
+
+    const collections = [
+      { name: 'problemsProgress', storageKey: STORAGE_KEYS.PROBLEMS_PROGRESS, cacheKey: 'progress', event: 'dsa_progress_updated', kind: 'map' },
+      { name: 'userNotes', storageKey: STORAGE_KEYS.USER_NOTES, cacheKey: 'notes', event: 'dsa_notes_updated', kind: 'map' },
+      { name: 'studyPlan', storageKey: STORAGE_KEYS.STUDY_PLAN, cacheKey: 'plan', event: 'dsa_plan_updated', kind: 'value' },
+      { name: 'streakInfo', storageKey: STORAGE_KEYS.STREAK_INFO, cacheKey: 'streak', event: 'dsa_streak_updated', kind: 'value' },
+      { name: 'mockHistory', storageKey: STORAGE_KEYS.MOCK_HISTORY, cacheKey: 'mock', event: 'dsa_mock_updated', kind: 'array' }
+    ];
+
+    await Promise.all(
+      collections.map(async ({ name, storageKey, cacheKey, event, kind }) => {
+        try {
+          const snap = await getDoc(doc(db, 'users', uid, 'userData', name));
+          const localRaw = localStorage.getItem(storageKey);
+          const localParsed = localRaw ? JSON.parse(localRaw) : null;
+
+          if (snap && snap.exists() && snap.data()?.data !== undefined) {
+            const cloudData = snap.data().data;
+            let merged = cloudData;
+
+            if (kind === 'map' && cloudData && typeof cloudData === 'object' && !Array.isArray(cloudData)) {
+              const localObj = localParsed && typeof localParsed === 'object' && !Array.isArray(localParsed) ? localParsed : {};
+              merged = { ...localObj, ...cloudData };
+            }
+
+            localStorage.setItem(storageKey, JSON.stringify(merged));
+            memoryCache[cacheKey] = null;
+            window.dispatchEvent(new Event(event));
+          } else if (localParsed) {
+            const hasLocalData =
+              (kind === 'map' && typeof localParsed === 'object' && Object.keys(localParsed).length > 0) ||
+              (kind === 'array' && Array.isArray(localParsed) && localParsed.length > 0) ||
+              (kind === 'value' && typeof localParsed === 'object');
+            if (hasLocalData) {
+              syncToCloud(name, localParsed);
+            }
+          }
+        } catch (err) {
+          console.warn(`[Firestore Restore] Failed for ${name}:`, err);
+        }
+      })
+    );
   },
 
   // ----------------------------------------------------

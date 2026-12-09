@@ -5,6 +5,7 @@ import { User as FirebaseUser, signInWithPopup, signInWithRedirect, getRedirectR
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, googleProvider, db, isFirebaseConfigured } from '../lib/firebase';
 import { UserProfile, UserPreferences } from '../types';
+import { storageService } from '../services/storageService';
 
 interface AuthContextType {
   user: FirebaseUser | null;
@@ -94,7 +95,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser && !isDemoMode) {
         setUser(firebaseUser);
-        await fetchOrCreateProfile(firebaseUser);
+        await Promise.all([
+          fetchOrCreateProfile(firebaseUser),
+          storageService.loadFromCloud(firebaseUser.uid)
+        ]);
       } else if (!isDemoMode) {
         setUser(null);
         setProfile(null);
